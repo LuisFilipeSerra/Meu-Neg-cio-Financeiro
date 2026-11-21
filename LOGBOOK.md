@@ -68,3 +68,33 @@
 |Horas de desenvolvimento e estudo | 12 horas | Tempo estimado para implementar o cadastro de movimentações, tratamento de erros e armazenamento de dados. |
 |Arquivos do projeto | 3 arquivos | `main.py` para o programa, `dados.json` para armazenar movimentações e `README.md` para documentar o projeto. |
 |Casos de teste | 6 testes | Verificar saldos positivos, negativos e zerados, entradas inválidas, salvamento e recuperação dos dados.
+#### Registro do Ciclo 05 — 09/09
+1. **Desafio do ciclo (em 1 frase):** Implementar validações no sistema Meu Negócio Financeiro para impedir o registro de valores financeiros inválidos.
+2. **O que implementei (commits / arquivos / links):** No arquivo main.py, implementei a validação de receitas e despesas negativas e, posteriormente, a validação do valor e do vencimento das contas recorrentes. Realizei um teste com receita de -500 e despesa de 200, obtendo a mensagem de erro esperada.
+3. **Objeto(s) de conhecimento mobilizado(s):** Estruturas condicionais (if, elif, else), operadores lógicos (or, not), operadores relacionais e validação de dados.
+4. **Desvio ou erro encontrado + causa técnica:** Na versão inicial, o programa aceitava valores negativos sem verificar se eram válidos para os campos de receitas e despesas. A causa técnica era a ausência de uma condição de validação antes do cálculo.
+5. **Decisão de ajuste + fonte:** Adicionei uma condição com o operador or para verificar se a receita ou a despesa era negativa. Assim, basta um dos valores ser inválido para que o programa apresente uma mensagem de erro. Posteriormente, utilizei continue para retornar ao menu sem realizar o cálculo.
+6. **Feedback recebido e o que mudei:** Durante os testes, confirmei que o programa identificava corretamente uma receita negativa. A partir desse resultado, mantive a validação e adaptei o código para funcionar com o menu interativo.
+7. **Próximo passo:** Implementar estruturas de repetição para permitir que o usuário utilize diferentes funcionalidades sem precisar reiniciar o programa.
+#### Registro do Ciclo 06 — 30/09
+1. **Desafio do ciclo (em 1 frase):** Criar um menu interativo que permita ao usuário acessar diferentes funcionalidades do sistema sem precisar reiniciar o programa.
+2. **O que implementei (commits / arquivos / links):** Reorganizei o arquivo main.py e implementei um menu com quatro opções: consultar saldo financeiro, cadastrar conta recorrente, visualizar contas cadastradas e sair do programa.
+3. **Objeto(s) de conhecimento mobilizado(s):** Estruturas de repetição (while e for), controle de fluxo (break e continue) e estruturas condicionais.
+Utilizei while True para manter o menu funcionando, break para encerrar o programa, continue para retornar ao menu em situações de entrada inválida e for para percorrer as contas cadastradas.
+4. **Desvio ou erro encontrado + causa técnica:** Durante a implementação, o programa continuou executando diretamente o cálculo financeiro e o cadastro de contas, sem apresentar o menu.
+A causa foi a permanência do código anterior no arquivo main.py, que ainda não havia sido substituído pela versão reorganizada.
+5. **Decisão de ajuste + fonte:** Substituí o código anterior pela versão com menu interativo, organizando as funcionalidades dentro de uma estrutura while True.
+Essa escolha permite repetir o menu até que o usuário selecione a opção de saída.
+Fonte: Orientações sobre estruturas de repetição em Python discutidas com o ChatGPT e verificadas por testes no terminal do VS Code.
+6. **Feedback recebido (inclui devolutiva da P1) e o que mudei:** Durante os testes, identifiquei que a primeira execução ainda utilizava a versão anterior do programa. Após reorganizar o código, consegui cadastrar e consultar duas contas recorrentes na mesma execução.
+#### Registro do Ciclo 07 — 07/10
+1. **Desafio do ciclo (em 1 frase):** Implementar uma estrutura capaz de armazenar várias contas recorrentes e permitir sua consulta durante a execução do programa.
+2. **O que implementei (commits / arquivos / links):** No arquivo main.py, utilizei uma lista chamada contas_recorrentes para armazenar os registros cadastrados pelo usuário. Também implementei a opção de visualizar todas as contas registradas.
+3. **Objeto(s) de conhecimento mobilizado(s):** Listas em Python, método append(), estruturas de repetição e iteração com for.
+Utilizei append() para adicionar novas contas à lista e for para percorrer os registros e apresentar suas informações no terminal.
+4. **Desvio ou erro encontrado + causa técnica:** Na primeira versão, o programa permitia cadastrar apenas uma conta por execução. Isso acontecia porque não existia um menu que possibilitasse repetir o cadastro.
+Após a implementação do menu interativo, foi possível adicionar várias contas à mesma lista.
+5. **Decisão de ajuste + fonte:** Utilizei uma lista porque ela permite armazenar vários registros e percorrê-los de maneira organizada. Cada conta é adicionada com append() e consultada por meio de um laço for.
+Fonte: Documentação de Python sobre listas e orientações discutidas com o ChatGPT, verificadas por testes no terminal.
+6. **Feedback recebido e o que mudei:** Realizei um teste cadastrando duas contas recorrentes, Água e Energia. O programa apresentou ambas corretamente na opção de consulta, confirmando o funcionamento da lista.
+7. **Próximo passo:** Aprimorar a organização dos registros utilizando dicionários, permitindo acessar informações específicas de cada conta, como nome, valor e dia de vencimento.
