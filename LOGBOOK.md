@@ -98,3 +98,188 @@ Após a implementação do menu interativo, foi possível adicionar várias cont
 Fonte: Documentação de Python sobre listas e orientações discutidas com o ChatGPT, verificadas por testes no terminal.
 6. **Feedback recebido e o que mudei:** Realizei um teste cadastrando duas contas recorrentes, Água e Energia. O programa apresentou ambas corretamente na opção de consulta, confirmando o funcionamento da lista.
 7. **Próximo passo:** Aprimorar a organização dos registros utilizando dicionários, permitindo acessar informações específicas de cada conta, como nome, valor e dia de vencimento.
+#### Registro do Ciclo 08 — 14/10
+1. **Desafio do ciclo (em 1 frase):** Organizar as informações das contas recorrentes utilizando dicionários e permitir que o usuário consulte os registros cadastrados.
+2. **O que implementei (commits / arquivos / links):** No arquivo main.py, utilizei dicionários para representar cada conta recorrente, armazenando nome, valor e dia de vencimento. Também implementei a opção 3 do menu, que permite visualizar todas as contas cadastradas.
+3. **Objeto(s) de conhecimento mobilizado(s):** Dicionários em Python, pares de chave e valor, estruturas condicionais, listas e iteração com for.
+Cada conta possui três chaves: nome, valor e vencimento. Essas informações são acessadas durante a consulta.
+4. **Desvio ou erro encontrado + causa técnica:** Durante o desenvolvimento, identifiquei que a versão inicial não permitia consultar várias contas cadastradas na mesma execução. A causa era a ausência de um menu de consulta e de uma estrutura para organizar múltiplos registros.
+A implementação de uma lista contendo dicionários permitiu resolver essa limitação.
+5. **Decisão de ajuste + fonte:** Escolhi utilizar dicionários porque eles permitem organizar as informações por meio de chaves e valores, facilitando a identificação e o acesso aos dados de cada conta recorrente.
+Também utilizei uma lista para armazenar os dicionários e um laço for para percorrer os registros cadastrados.
+Fonte de referência: Python Software Foundation. The Python Tutorial, seção 5.5 — Dictionaries. Documentação oficial do Python.
+6. **Feedback recebido e o que mudei:** Durante os testes, confirmei que o sistema conseguia apresentar duas contas recorrentes, Água e Energia, com seus respectivos valores e vencimentos.
+O resultado demonstrou que a estrutura de lista com dicionários estava funcionando para a consulta dos registros.
+7. **Próximo passo:** mplementar funcionalidades de edição e exclusão de contas, além de adicionar armazenamento permanente dos dados para que os registros não sejam perdidos ao encerrar o programa.
+### 🧩 CAMPO 03 — Execução e desvios
+*AV Qualis — Grupo 2 | Sábado 21/11, 23h59*
+
+**3a. O que descobri que mudou minha compreensão do problema (mínimo 2 achados, com objeto de conhecimento associado):**
+1.1. Descobri que calcular o saldo financeiro não era suficiente para atender às necessidades do usuário. O sistema também precisava permitir o cadastro e a consulta de despesas recorrentes, como água e energia.
+Objeto de conhecimento: Estruturas condicionais, estruturas de repetição e entrada e saída de dados.
+
+2. Percebi que armazenar várias contas exigia uma estrutura mais organizada. A utilização de listas com dicionários permitiu reunir diferentes registros e acessar informações específicas, como nome, valor e vencimento.
+Objeto de conhecimento: Listas, dicionários e iteração com for.
+
+**3b. Desvio em relação ao Campo 02 (ao menos 1 — causa técnica):**
+- **Desvio:** O projeto inicialmente estava concentrado no cálculo do saldo financeiro, mas foi ampliado para incluir o gerenciamento de contas recorrentes.
+
+- **Causa técnica:** A estrutura inicial executava apenas uma sequência de entradas e cálculos, sem um menu de navegação ou uma estrutura para armazenar múltiplos registros.
+
+**3c. Decisão de ajuste (ao menos 1) com justificativa e fonte:**
+- **Decisão:** Reorganizei o programa utilizando um menu com while True, uma lista para armazenar as contas e dicionários para representar cada registro.
+- **Fonte:** Essa organização permite cadastrar várias contas, consultar suas informações e navegar entre as funcionalidades sem reiniciar o programa.
+Fonte de referência: Python Software Foundation. The Python Tutorial, seção 5 — Data Structures. https://docs.python.org/pt-br/3/tutorial/datastructures.html
+**Objeto de conhecimento mobilizado nesta decisão:** Estruturas de repetição, listas e dicionários.
+### 🧩 CAMPO 04 — Interação com IA
+*AV Qualis — Grupo 2 | Sábado 21/11, 23h59 | OBRIGATÓRIO*
+
+> **Obrigatório e avaliado. Print sem análise crítica = devolução imediata. Reproduzir a IA sem questionamento = reprovado.**
+
+**4a. Ferramenta:** ChatGPT (OpenAI)  **Data:** 21/12/2026
+
+**4b. Pergunta formulada (transcrita integralmente):**
+
+> Estou desenvolvendo um sistema de controle financeiro em Python para pequenos empreendedores. Durante minha última defesa técnica, meu professor sugeriu que eu incrementasse o projeto, adicionando funcionalidades que tornassem o sistema mais completo.
+
+Com base nessa orientação, pretendo implementar o gerenciamento de despesas recorrentes, como água, energia e internet, com vencimentos mensais definidos.
+Minha proposta é utilizar contas_recorrentes = [] para armazenar os registros em dicionários com as chaves "nome", "valor" e "vencimento". Também pretendo utilizar append() para cadastrar despesas, for para consultar os registros e date.today() para verificar os vencimentos.
+Quero integrar essa funcionalidade ao menu existente, estruturado com while True, mantendo as validações com if, elif, else e operadores lógicos.
+Qual seria a melhor forma de implementar essa funcionalidade, garantindo organização, validação dos dados e possibilidade de futuras melhorias, como edição, exclusão e armazenamento permanente?
+
+**4c. Resposta da IA (resumida em parágrafo):**
+
+> A melhor abordagem é implementar o gerenciamento de despesas recorrentes utilizando listas e dicionários para armazenar informações como nome, valor e vencimento. O método append() permite cadastrar novas contas, enquanto o laço for possibilita consultar os registros.
+
+Com date.today() e estruturas condicionais, o sistema pode identificar os vencimentos e validar os dados informados, garantindo maior organização e confiabilidade.
+
+Recomendo integrar essas funcionalidades ao menu existente e, futuramente, implementar opções de edição, exclusão e armazenamento permanente, tornando o aplicativo mais completo e funcional.
+
+**4d. O que aceitei — com referência ao objeto de conhecimento do componente:**
+
+> Aceitei a sugestão de utilizar listas e dicionários para organizar as despesas recorrentes, além do método append() para cadastrar novas contas e do laço for para consultar os registros.
+
+Também considerei adequada a utilização de date.today() e estruturas condicionais para verificar os vencimentos, integrando essas funcionalidades ao menu existente.
+
+Objetos de conhecimento: Listas, dicionários, estruturas de repetição, operadores lógicos e estruturas condicionais.
+
+**4e. O que questionei ou descartei — com argumento técnico ou fonte:**
+
+> Questionei a utilização de listas como única forma de armazenamento, pois os dados são perdidos quando o programa é encerrado. Também considerei que a verificação do vencimento com date.today() não permite identificar se uma conta foi realmente paga.
+
+Por isso, decidi manter essas funcionalidades na versão atual e deixar o armazenamento permanente e o controle de pagamentos para futuras melhorias.
+
+Fundamentação técnica: Documentação oficial do Python, especialmente os conceitos de estruturas de dados e manipulação de arquivos.
+#### Registro do Ciclo 09 — 21/10
+1. **Desafio do ciclo (em 1 frase):** Completar as operações do CRUD, permitindo a edição e a exclusão das contas recorrentes cadastradas.
+2. **O que implementei (commits / arquivos / links):** No arquivo main.py, adicionei as opções de edição e exclusão de contas recorrentes, ampliando o menu principal para seis opções. Também implementei a validação dos registros selecionados e a confirmação antes da exclusão.
+3. **Objeto(s) de conhecimento mobilizado(s):** Operações CRUD, listas, dicionários, índices, estruturas condicionais, estruturas de repetição e métodos como pop(), além das funções enumerate() e len().
+4. **Desvio ou erro encontrado + causa técnica:** Durante a atualização do menu, identifiquei que o programa não encerrava corretamente ao selecionar a opção 6. Uma das causas identificadas foi a duplicação da estrutura while True, fazendo com que o comando break encerrasse apenas o laço interno.
+5. **Decisão de ajuste + fonte:** Corrigi a estrutura de repetição, mantendo apenas um while True, e reiniciei a execução do programa. Também utilizei a validação dos índices para impedir a edição ou exclusão de contas inexistentes.
+Fonte de referência: Python Software Foundation. Documentação oficial do Python, seções 4 e 5, sobre controle de fluxo e estruturas de dados.
+https://docs.python.org/pt-br/3/tutorial/
+6. **Feedback recebido e o que mudei:** Após os testes realizados no terminal, confirmei o funcionamento das operações de cadastro, consulta, edição e exclusão. Também verifiquei que a opção de saída passou a encerrar corretamente o programa.
+7. **Próximo passo:** Modularizar o código utilizando funções, separando as responsabilidades de cada operação para melhorar a organização, a manutenção e a reutilização do código.
+#### Registro do Ciclo 10 — 28/10
+1. **Desafio do ciclo (em 1 frase):** Modularizar o sistema de controle financeiro utilizando funções para melhorar a organização, a manutenção e a reutilização do código.
+2. **O que implementei (commits / arquivos / links):** Reestruturei o arquivo main.py, dividindo suas funcionalidades nas seguintes funções:
+consultar_saldo()
+cadastrar_conta()
+visualizar_contas()
+selecionar_conta()
+editar_conta()
+excluir_conta()
+menu()
+Cada função possui uma responsabilidade específica dentro do sistema.
+3. **Objeto(s) de conhecimento mobilizado(s):** Modularização, definição de funções com def, chamadas de funções, retorno de valores com return, escopo de variáveis e reutilização de código.
+4. **Desvio ou erro encontrado + causa técnica:** Na versão anterior, todas as funcionalidades estavam concentradas dentro da estrutura while True. Além disso, a lógica de seleção e validação de contas estava duplicada nas operações de edição e exclusão, dificultando a manutenção do código.
+5. **Decisão de ajuste + fonte:** Decidi separar as funcionalidades em funções independentes e criar a função selecionar_conta() para reutilizar a lógica de seleção nas operações de edição e exclusão.
+Essa alteração tornou o código mais organizado e reduziu a repetição de comandos.
+Fonte de referência: Python Software Foundation. Documentação oficial do Python, seção 4.8 — Definindo funções.
+https://docs.python.org/pt-br/3/tutorial/controlflow.html
+6. **Feedback recebido e o que mudei:** Após os testes no terminal, confirmei que as funcionalidades anteriores continuaram funcionando mesmo após a modularização. A nova estrutura facilitou a identificação e a manutenção de cada operação.
+7. **Próximo passo:** Aplicar o conceito de recursividade em uma funcionalidade do sistema, utilizando um caso base e chamadas recursivas.
+#### Registro do Ciclo 11 — 04/11
+1. **Desafio do ciclo (em 1 frase):** Aplicar a recursividade para calcular o valor total das despesas recorrentes cadastradas no sistema.
+2. **O que implementei (commits / arquivos / links):** Adicionei ao arquivo main.py a função calcular_total_recorrente(), responsável por percorrer os registros recursivamente e somar seus valores. Integrei essa função à visualização das contas cadastradas.
+3. **Objeto(s) de conhecimento mobilizado(s):** Recursividade, caso base, chamadas recursivas, pilha de execução, parâmetros, índices de listas e retorno de valores.
+4. **Desvio ou erro encontrado + causa técnica:** Durante a implementação, encontrei o erro IndentationError: unexpected indent, causado pela indentação incorreta da variável total dentro da função visualizar_contas().
+5. **Decisão de ajuste + fonte:** Corrigi a indentação, posicionando o cálculo do total fora do laço for, mas dentro da função de visualização. Também utilizei um caso base para encerrar as chamadas recursivas quando o índice alcança o final da lista.
+Fonte de referência: Python Software Foundation. Documentação oficial do Python, seção sobre erros e exceções.
+https://docs.python.org/pt-br/3/tutorial/errors.html
+6. **Feedback recebido e o que mudei:** Após corrigir o erro, realizei um teste com três despesas recorrentes, nos valores de R$ 250,00, R$ 100,00 e R$ 120,00. O sistema apresentou corretamente o total de R$ 470,00, confirmando o funcionamento da implementação nesse cenário.
+7. **Próximo passo:** Refatorar o código, aprimorar as validações e melhorar a qualidade e a manutenção do sistema.
+#### Registro do Ciclo 12 — 11/11
+1. **Desafio do ciclo (em 1 frase):** Refatorar o código para melhorar sua organização, eliminar duplicações e aprimorar a validação dos dados financeiros.
+2. **O que implementei (commits / arquivos / links):** No arquivo main.py, implementei a função validar_conta(), centralizando as validações utilizadas no cadastro e na edição de contas.
+Também utilizei isfinite() para impedir a entrada de valores financeiros infinitos ou indefinidos e reorganizei a inicialização do programa com if __name__ == "__main__":.
+3. **Objeto(s) de conhecimento mobilizado(s):** Refatoração, modularização, reutilização de código, parâmetros, retorno de valores, operadores lógicos e validação de dados.
+4. **Desvio ou erro encontrado + causa técnica:** Identifiquei que as funções de cadastro e edição possuíam regras de validação duplicadas, dificultando futuras alterações. Além disso, a validação anterior não verificava valores numéricos especiais, como NaN e inf.
+5. **Decisão de ajuste + fonte:** Decidi centralizar as validações em uma única função reutilizável, reduzindo a duplicação de código e facilitando a manutenção. Também utilizei a função isfinite() da biblioteca math para verificar se os valores informados são finitos.
+Fonte de referência: Python Software Foundation. Documentação oficial do Python, biblioteca math.
+https://docs.python.org/pt-br/3/library/math.html
+6. **Feedback recebido e o que mudei:** Após a revisão do código e os testes no terminal, aprimorei as validações e a organização das funções, buscando preservar as funcionalidades desenvolvidas nos ciclos anteriores.
+7. **Próximo passo:** Implementar futuramente o armazenamento permanente dos dados, o controle de pagamentos e uma interface gráfica para melhorar a experiência do usuário.
+### 🧩 CAMPO 05 — Registro de Revisão por Pares (revisão nº 2)
+**Justificativa de pendência:**
+
+A revisão por pares não foi realizada devido à ausência de uma dupla para a atividade. Aguardo orientação do professor sobre a possibilidade de realizar uma avaliação técnica alternativa de forma individual.
+### 🧩 CAMPO 06 — Próximos passos para a defesa
+*AV Qualis — Grupo 3 | Individual | Quinta 26/11, 23h59*
+
+**6a. Decisão técnica que defendo com plena autonomia — o que aprendi que é exclusivamente meu e não consigo transferir para nenhum colega:**
+
+> A utilização de listas e dicionários para organizar as despesas recorrentes foi uma decisão importante para o desenvolvimento do sistema. Compreendi como armazenar, consultar, atualizar e excluir registros, utilizando índices e estruturas de repetição. Essa organização permitiu implementar as quatro operações do CRUD de maneira funcional.
+
+**6b. Lacuna técnica e plano de ação para saná-la:**
+
+- **Lacuna:** Armazenamento permanente dos dados. Atualmente, as contas cadastradas são perdidas quando o programa é encerrado.
+- **Plano de ação (passos e datas):** 
+28/11: Estudar a manipulação de arquivos JSON em Python.
+29/11: Desenvolver funções para salvar e recuperar os registros.
+30/11: Realizar testes de persistência dos dados e corrigir possíveis erros
+
+**6c. Pergunta que a banca pode fazer — com resposta fundamentada (mínimo 5 linhas):**
+
+- **Pergunta:** Como você adaptaria seu sistema para garantir que as informações financeiras não fossem perdidas após o encerramento do programa?
+- **Resposta:**
+
+> Utilizaria arquivos JSON para implementar a persistência dos dados financeiros.
+
+Como o sistema já utiliza listas e dicionários, essa estrutura facilita a conversão dos registros para o formato JSON.
+Criaria uma função responsável por salvar os dados após cada operação de cadastro, edição ou exclusão.
+Também implementaria uma função para recuperar os registros durante a inicialização do programa.
+Dessa forma, seria possível preservar as informações entre diferentes execuções, mantendo a organização e a modularização do código.
+**Objeto de conhecimento mobilizado:** Listas, dicionários, funções, modularização e manipulação de arquivos.
+**Fonte:** Python Software Foundation. Documentação oficial do Python — JSON encoder and decoder.
+### 🧩 CAMPO 07 — Evolução conceitual
+*AV Qualis — Grupo 3 | Individual | Quinta 26/11, 23h59*
+
+*Evidência rastreável de aprendizagem entre o início e o encerramento do ciclo AFP.*
+
+**7a. O que eu pensava no início do ciclo (com base no Campo 01 — registrar a hipótese inicial e os objetos de conhecimento que achava conhecer):**
+
+> Inicialmente, minha proposta era desenvolver um sistema simples de controle financeiro para pequenos empreendedores,tendo em vista a realidade proxima do empreendedorismo da minha familia. Acreditava que os conhecimentos básicos de variáveis, operadores matemáticos e estruturas condicionais seriam suficientes para desenvolver o projeto. Ao longo do desenvolvimento, percebi a importância de outros conceitos, como estruturas de dados, modularização e validação de informações. 
+
+**7b. O que aprendi — conceitos, princípios ou relações técnicas que não dominava no início e que agora consigo explicar com precisão (mínimo 3 objetos de conhecimento):**
+
+| OBJETO DE CONHECIMENTO | O QUE EU NÃO DOMINAVA | O QUE APRENDI E CONSIGO DEMONSTRAR | EVIDÊNCIA (campo do Logbook onde aparece) |
+|---|---|---|---|
+| Listas e dicionários | Organização de múltiplos registros | Armazenar e manipular contas recorrentes | Ciclo 09 |
+| Modularização | Divisão das responsabilidades do código | Criar funções específicas para cada operação | Ciclo 10 |
+| Recursividade | Funcionamento de chamadas recursivas | Calcular o total das despesas utilizando uma função recursiva | Ciclo 11 |
+| Refatoração | Reutilização de código e redução de duplicações |Centralizar as regras de validação em uma única função | Ciclo 12 |
+**7c. Conceitos que precisei corrigir ao longo do ciclo — onde eu estava equivocado e o que o corrigiu (Fechamento Teórico, pesquisa, Peer Review, arguição):**
+
+1. **Equívoco:** Considerava faturamento e saldo financeiro como conceitos equivalentes. — **Correção:** Compreendi que o saldo financeiro corresponde à diferença entre receitas e despesas, enquanto o faturamento representa o valor obtido pelas vendas de produtos ou serviços.
+   **O que corrigiu:**  Os exercícios iniciais e a implementação da consulta de saldo financeiro.
+2. **Equívoco:** Considerava suficiente verificar apenas se um valor financeiro era negativo. — **Correção:**  Compreendi que também é necessário verificar se o valor é finito, evitando entradas inválidas como NaN e inf.
+   **O que corrigiu:** A revisão técnica do código e o processo de refatoração realizado no Ciclo 12.
+
+**7d. Transferência — como este aprendizado se aplica a um contexto diferente do problema trabalhado (ao menos 1 exemplo concreto da área de formação):**
+
+> Os conhecimentos adquiridos podem ser aplicados no desenvolvimento de um sistema de cálculo de médias escolares. Utilizando funções, estruturas condicionais e validação de dados, seria possível verificar as notas informadas, calcular a média dos estudantes e determinar sua situação acadêmica, evitando entradas inválidas e mantendo o código organizado.
+
+**7e. Avaliação honesta do próprio percurso — o que ainda não domino e preciso aprofundar após este ciclo:**
+
+> Durante o desenvolvimento do projeto, ampliei meus conhecimentos em lógica de programação e Python. Entretanto, ainda preciso aprofundar meus estudos sobre persistência de dados, bancos de dados, testes automatizados e desenvolvimento de interfaces gráficas. Pretendo continuar praticando esses conceitos para desenvolver sistemas mais completos, seguros e eficientes.
